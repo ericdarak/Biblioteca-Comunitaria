@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout(~{::section})">
+<section>
+  <h2>Empréstimos Ativos</h2>
+  <a class="link" th:href="@{/emprestimos/novo}">Registrar Empréstimo</a>
+
+  <div class="space-top">
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Usuário</th><th>Livro</th><th>Data Retirada</th><th>Prevista Devolução</th><th>Ações</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="e : ${emprestimos}">
+          <td th:text="${e.id}"></td>
+          <td th:text="${e.usuario.nome}"></td>
+          <td th:text="${e.livro.titulo}"></td>
+          <td th:text="${e.dataRetirada}"></td>
+          <td th:text="${e.dataPrevistaDevolucao}"></td>
+          <td>
+            <form th:action="@{/emprestimos/devolver/{id}(id=${e.id})}" method="post" class="inline">
+              <button type="submit">Registrar Devolução</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</html>

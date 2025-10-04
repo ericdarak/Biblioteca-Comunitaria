@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout(~{::section})">
+<section>
+  <h1>Biblioteca Comunitária</h1>
+  <p class="muted">Bem-vindo! Use os atalhos abaixo para navegar entre as seções do sistema.</p>
+
+  <div class="grid space-top">
+    <div class="card col-4">
+      <h3>Livros</h3>
+      <p>Total: <strong th:text="${totalLivros}">0</strong></p>
+      <div class="stack">
+        <a class="link" th:href="@{/livros}">Ver lista</a>
+        <a class="link" th:href="@{/livros/novo}">Registrar</a>
+        <a class="link" th:href="@{/livros/disponiveis}">Disponíveis</a>
+      </div>
+    </div>
+
+    <div class="card col-4">
+      <h3>Usuários</h3>
+      <p>Total: <strong th:text="${totalUsuarios}">0</strong></p>
+      <div class="stack">
+        <a class="link" th:href="@{/usuarios}">Ver lista</a>
+        <a class="link" th:href="@{/usuarios/novo}">Registrar</a>
+      </div>
+    </div>
+
+    <div class="card col-4">
+      <h3>Empréstimos</h3>
+      <p>Registros: <strong th:text="${totalEmprestimos}">0</strong></p>
+      <div class="stack">
+        <a class="link" th:href="@{/emprestimos}">Ver ativos</a>
+        <a class="link" th:href="@{/emprestimos/novo}">Registrar</a>
+      </div>
+    </div>
+  </div>
+</section>
+</html>

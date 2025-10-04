@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout(~{::section})">
+<section>
+  <h2 th:text="${livro.id == null ? 'Novo Livro' : 'Editar Livro'}">Livro</h2>
+
+  <form th:action="@{/livros/salvar}" th:object="${livro}" method="post" class="space-top">
+    <input type="hidden" th:field="*{id}" />
+
+    <div>
+      <label>Título</label>
+      <input th:field="*{titulo}" type="text" />
+      <div th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+    </div>
+
+    <div class="form-row">
+      <div>
+        <label>Autor</label>
+        <input th:field="*{autor}" type="text" />
+      </div>
+      <div>
+        <label>Ano</label>
+        <input th:field="*{ano}" type="number" />
+      </div>
+    </div>
+
+    <div>
+      <label>Status</label>
+      <select th:field="*{status}">
+        <option th:value="DISPONIVEL">Disponível</option>
+        <option th:value="EMPRESTADO">Emprestado</option>
+      </select>
+    </div>
+
+    <div class="space-top">
+      <button type="submit">Salvar</button>
+    </div>
+  </form>
+</section>
+</html>

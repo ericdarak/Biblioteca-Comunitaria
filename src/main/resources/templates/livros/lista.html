@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout(~{::section})">
+<section>
+  <h2>Livros</h2>
+  <a class="link" th:href="@{/livros/novo}">Registrar Livro</a>
+
+  <div class="space-top">
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Título</th><th>Autor</th><th>Ano</th><th>Status</th><th>Ações</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="l : ${livros}">
+          <td th:text="${l.id}"></td>
+          <td th:text="${l.titulo}"></td>
+          <td th:text="${l.autor}"></td>
+          <td th:text="${l.ano}"></td>
+          <td th:text="${l.status}"></td>
+          <td class="stack">
+            <a class="link" th:href="@{/livros/editar/{id}(id=${l.id})}">Editar</a>
+            <form th:action="@{/livros/excluir/{id}(id=${l.id})}" method="post" class="inline">
+              <button type="submit">Excluir</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</html>
